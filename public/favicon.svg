@@ -1,0 +1,44 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="favicon-grad-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b35" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <linearGradient id="favicon-grad-accent" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#ff6b35" />
+    </linearGradient>
+  </defs>
+  
+  {/* Background glow to look great even on dark tabs */}
+  <rect width="40" height="40" rx="10" fill="#0b0f19" />
+  
+  {/* Outer pulsing ring */}
+  <circle 
+    cx="20" 
+    cy="20" 
+    r="16" 
+    stroke="url(#favicon-grad-primary)" 
+    stroke-width="1.5" 
+    stroke-linecap="round" 
+    stroke-dasharray="60 20" 
+    transform="rotate(-45 20 20)" 
+    opacity="0.8" 
+  />
+  
+  {/* Inner heartbeat pulse line */}
+  <path 
+    d="M 8 20 H 14 L 17 12 L 21 28 L 24 15 L 26 20 H 32" 
+    stroke="url(#favicon-grad-primary)" 
+    stroke-width="2.5" 
+    stroke-linecap="round" 
+    stroke-linejoin="round" 
+  />
+  
+  {/* Sleek anime energy spark at the main peak */}
+  <path 
+    d="M 17 4 L 19 9 L 23 11 L 19 13 L 17 18 L 15 13 L 11 11 L 15 9 Z" 
+    fill="url(#favicon-grad-accent)" 
+  />
+</svg>

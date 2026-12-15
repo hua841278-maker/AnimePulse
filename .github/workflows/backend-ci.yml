@@ -1,0 +1,99 @@
+name: AnimePulse backend and demo
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: animepulse_test
+          POSTGRES_PASSWORD: integration_only
+          POSTGRES_DB: animepulse_test
+        ports: ['5432/tcp']
+        options: >-
+          --health-cmd "pg_isready -U animepulse_test"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379/tcp']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+
+    env:
+      PYTHONPATH: automation:automation/tests:ops:.
+      PYTHON_DOTENV_DISABLED: '1'
+      ENABLE_PUBLISH_SCHEDULER: '0'
+      ANIME_AGENT_TRACE_ENABLED: '0'
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: automation/requirements.txt
+      - run: pip install -r automation/requirements.txt
+      - name: Offline backend regression
+        run: >-
+          python -B -m pytest --noconftest -q -s -p no:cacheprovider
+          automation/tests/test_publish_queue.py
+          automation/tests/test_redis_public_cache.py
+          automation/tests/test_research_checkpoint.py
+          automation/tests/test_manual_agent_publish.py
+          automation/tests/test_offline_agent_fixture.py
+          automation/tests/test_generation_pipeline.py
+          automation/tests/test_review_reference_recovery.py
+          tests/test_review_factorial_replay.py
+          tests/test_benchmark_public_cache.py
+      - name: Real PostgreSQL and Redis integration (scripted model)
+        env:
+          DATABASE_URL: postgresql://animepulse_test:integration_only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/animepulse_test
+          PUBLISH_QUEUE_REDIS_URL: redis://127.0.0.1:${{ job.services.redis.ports[6379] }}/0
+          PUBLIC_CACHE_REDIS_URL: redis://127.0.0.1:${{ job.services.redis.ports[6379] }}/1
+          ANIMEPULSE_RUN_QUEUE_INTEGRATION: '1'
+          ANIMEPULSE_RUN_GENERATION_INTEGRATION: '1'
+        run: |
+          python -B ops/container_database.py --initialize
+          python -B -m pytest --noconftest -q -s -p no:cacheprovider \
+            automation/tests/test_publish_queue_integration.py automation/tests/test_generation_pipeline.py \
+            automation/tests/test_search_storage_integration.py automation/tests/test_indexing_prefilter_postgres.py
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:run -- src/pages/admin/ManageArticles.test.jsx
+      - name: Compose smoke test
+        run: |
+          export ANIMEPULSE_PORT=33017
+          export ENABLE_GENERATION_PIPELINE=1
+          docker compose --profile generation config --quiet
+          docker compose --profile generation up -d --build --wait --wait-timeout 90
+          curl -fsS http://127.0.0.1:33017/healthz
+          curl -fsS -o /dev/null http://127.0.0.1:33017/en
+          curl -fsS -o /dev/null http://127.0.0.1:33017/sitemap.xml
+          docker compose --profile generation ps --status running --services | grep -qx generation-worker
+          for attempt in {1..15}; do
+            if docker compose exec -T redis redis-cli SCARD rq:workers:animepulse-publish | grep -qx 1; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+      - name: Show Compose status and stop
+        if: always()
+        run: |
+          docker compose --profile generation ps -a
+          docker compose --profile generation logs --no-color --tail 25
+          docker compose --profile generation down

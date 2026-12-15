@@ -1,0 +1,41 @@
+.lazy-google-login-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 9999px;
+    background: #202124;
+    color: #fff;
+    font: 600 0.9rem/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.lazy-google-login-button:hover:not(:disabled) {
+    background: #111827;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+}
+
+.lazy-google-login-button:disabled {
+    cursor: wait;
+    opacity: 0.72;
+}
+
+.lazy-google-login-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    color: #4285f4;
+    font-weight: 800;
+    font-size: 0.9rem;
+}

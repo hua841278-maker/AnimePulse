@@ -1,0 +1,51 @@
+.bookmark-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.bookmark-btn:hover {
+    border-color: #f59e0b;
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.06);
+}
+
+.bookmark-btn.saved {
+    border-color: #f59e0b;
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.08);
+}
+
+.bookmark-btn.saved svg {
+    filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.4));
+}
+
+/* Size variants */
+.bookmark-btn--sm {
+    padding: 6px 8px;
+    border-radius: var(--radius-md);
+}
+
+.bookmark-btn--sm .bookmark-label {
+    display: none;
+}
+
+/* Save animation */
+.bookmark-btn.saved {
+    animation: bookmarkPop 0.25s ease;
+}
+
+@keyframes bookmarkPop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}

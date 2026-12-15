@@ -1,0 +1,116 @@
+{
+    "topics": [
+        {
+            "type": "news",
+            "templates": [
+                "{anime_name}》第 {episode} 集：剧情概述与看点分析",
+                "{anime_name}》最新消息：{topic_detail}",
+                "{year}年{season}新番首播速报：{anime_name} 震撼登场"
+            ],
+            "keywords": [
+                "新番",
+                "动漫新闻",
+                "最新消息",
+                "情报"
+            ]
+        },
+        {
+            "type": "ranking",
+            "templates": [
+                "不容错过的 {genre} 动漫：{year} 年度推荐榜单",
+                "{year}年最佳 {genre} 动漫 TOP10",
+                "经典 {genre} 动漫盘点：这些作品你看过几部？"
+            ],
+            "keywords": [
+                "排行榜",
+                "TOP10",
+                "推荐",
+                "必看"
+            ]
+        },
+        {
+            "type": "character",
+            "templates": [
+                "{anime_name}》人气角色 {character_name}：背景故事与能力分析",
+                "深度解读：{character_name} 为何成为 {anime_name} 最受欢迎的角色",
+                "{anime_name}》角色实力排名：{character_name} 究竟有多强？"
+            ],
+            "keywords": [
+                "角色解析",
+                "人物分析",
+                "能力",
+                "实力"
+            ]
+        },
+        {
+            "type": "analysis",
+            "templates": [
+                "探讨《{anime_name}》中的 {theme}：深度分析",
+                "{anime_name}》世界观解析：{topic_detail}",
+                "从《{anime_name}》看 {theme} 的艺术表达"
+            ],
+            "keywords": [
+                "深度分析",
+                "主题探讨",
+                "解读",
+                "考察"
+            ]
+        },
+        {
+            "type": "guide",
+            "templates": [
+                "如何欣赏《{anime_name}》：观看顺序与关键时间线",
+                "{anime_name}》入坑指南：新手必读",
+                "{anime_name}》系列完整观看顺序（{year}更新版）"
+            ],
+            "keywords": [
+                "观看指南",
+                "入坑",
+                "观看顺序",
+                "新手"
+            ]
+        }
+    ],
+    "genres": [
+        "热血",
+        "恋爱",
+        "异世界",
+        "日常",
+        "运动",
+        "悬疑",
+        "科幻",
+        "奇幻"
+    ],
+    "seasons": [
+        "春季",
+        "夏季",
+        "秋季",
+        "冬季"
+    ],
+    "writingStyles": {
+        "professional": {
+            "tone": "严谨、客观、深入",
+            "characteristics": [
+                "数据支撑",
+                "专业术语",
+                "多角度分析"
+            ]
+        },
+        "casual": {
+            "tone": "轻松、亲切、接地气",
+            "characteristics": [
+                "口语化表达",
+                "玩梗",
+                "互动性强"
+            ]
+        },
+        "enthusiastic": {
+            "tone": "热情、激动、感染力强",
+            "characteristics": [
+                "感叹句",
+                "夸张修辞",
+                "情绪表达丰富"
+            ]
+        }
+    }
+}

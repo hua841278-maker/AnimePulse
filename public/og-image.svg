@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f1a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1a2e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Decorative circles -->
+  <circle cx="950" cy="150" r="200" fill="#7c3aed" opacity="0.12"/>
+  <circle cx="1100" cy="500" r="150" fill="#06b6d4" opacity="0.08"/>
+  <circle cx="100" cy="500" r="120" fill="#7c3aed" opacity="0.06"/>
+
+  <!-- Sakura petal decorations -->
+  <ellipse cx="200" cy="120" rx="18" ry="8" fill="#f0abfc" opacity="0.3" transform="rotate(30 200 120)"/>
+  <ellipse cx="240" cy="100" rx="18" ry="8" fill="#f0abfc" opacity="0.25" transform="rotate(75 240 100)"/>
+  <ellipse cx="180" cy="95" rx="18" ry="8" fill="#f0abfc" opacity="0.2" transform="rotate(-15 180 95)"/>
+  <ellipse cx="850" cy="480" rx="14" ry="6" fill="#a5f3fc" opacity="0.3" transform="rotate(45 850 480)"/>
+  <ellipse cx="880" cy="465" rx="14" ry="6" fill="#a5f3fc" opacity="0.25" transform="rotate(90 880 465)"/>
+
+  <!-- Left accent bar -->
+  <rect x="80" y="180" width="6" height="270" rx="3" fill="url(#accent)"/>
+
+  <!-- Logo / Brand mark -->
+  <text x="110" y="270" font-family="'Segoe UI', Arial, sans-serif" font-size="72" font-weight="800" fill="white" filter="url(#glow)">AnimePulse</text>
+
+  <!-- Gradient underline -->
+  <rect x="110" y="285" width="480" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Tagline -->
+  <text x="110" y="340" font-family="'Segoe UI', Arial, sans-serif" font-size="28" fill="#94a3b8" font-weight="400">Your Professional Anime News Platform</text>
+
+  <!-- Japanese subtitle -->
+  <text x="110" y="385" font-family="'Segoe UI', Arial, sans-serif" font-size="22" fill="#64748b">专业动漫资讯 · 全球用户</text>
+
+  <!-- Tag pills -->
+  <rect x="110" y="430" width="120" height="38" rx="19" fill="#7c3aed" opacity="0.3"/>
+  <text x="170" y="454" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c4b5fd" text-anchor="middle">📰 News</text>
+
+  <rect x="248" y="430" width="140" height="38" rx="19" fill="#0891b2" opacity="0.3"/>
+  <text x="318" y="454" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#a5f3fc" text-anchor="middle">🏆 Rankings</text>
+
+  <rect x="406" y="430" width="120" height="38" rx="19" fill="#7c3aed" opacity="0.25"/>
+  <text x="466" y="454" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c4b5fd" text-anchor="middle">📺 Anime</text>
+
+  <!-- Right side decorative anime icon area -->
+  <text x="950" y="340" font-family="'Segoe UI', Arial, sans-serif" font-size="160" text-anchor="middle" fill="white" opacity="0.06">🎌</text>
+  <text x="950" y="340" font-family="serif" font-size="80" text-anchor="middle" fill="#7c3aed" opacity="0.4" filter="url(#glow)">アニメ</text>
+
+  <!-- Bottom border -->
+  <rect x="0" y="620" width="1200" height="10" fill="url(#accent)"/>
+</svg>

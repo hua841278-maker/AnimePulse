@@ -1,0 +1,108 @@
+.search-page-header {
+    padding: 3rem 0 2.25rem;
+    border-bottom: 1px solid var(--border-color);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(248, 250, 252, 0.92)),
+        radial-gradient(circle at 12% 25%, rgba(232, 69, 69, 0.12), transparent 30%),
+        radial-gradient(circle at 72% 10%, rgba(37, 99, 235, 0.10), transparent 28%);
+}
+
+.search-kicker {
+    color: var(--color-primary);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.55rem;
+}
+
+.search-title {
+    color: var(--text-primary);
+    font-size: 2.45rem;
+    line-height: 1.14;
+    font-weight: 850;
+    margin: 0 0 0.75rem;
+}
+
+.search-description {
+    color: var(--text-secondary);
+    font-size: 1.02rem;
+    line-height: 1.65;
+    max-width: 720px;
+    margin: 0;
+}
+
+.search-layout {
+    align-items: flex-start;
+    margin-top: 2.5rem;
+    margin-bottom: 4rem;
+}
+
+.search-results-section {
+    min-width: 0;
+}
+
+.search-results-grid {
+    margin-top: 0;
+}
+
+.search-status,
+.search-empty {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    text-align: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 2rem;
+}
+
+.search-status {
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+.search-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid rgba(232, 69, 69, 0.16);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: search-spin 0.8s linear infinite;
+}
+
+@keyframes search-spin {
+    to { transform: rotate(360deg); }
+}
+
+.search-empty h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.35rem;
+}
+
+.search-empty p {
+    color: var(--text-secondary);
+    margin: 0;
+    max-width: 460px;
+    line-height: 1.65;
+}
+
+@media (max-width: 768px) {
+    .search-page-header {
+        padding: 2.2rem 0 1.6rem;
+    }
+
+    .search-title {
+        font-size: 1.85rem;
+    }
+
+    .search-layout {
+        margin-top: 1.5rem;
+    }
+}

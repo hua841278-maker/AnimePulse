@@ -1,0 +1,194 @@
+/* SidebarVideo.css */
+.sidebar-video-placeholder {
+    width: 100%;
+    min-height: 250px;
+    margin-bottom: 30px;
+}
+
+/* .sidebar-video-normal styling is now handled by .sidebar-section in Sidebar.css */
+
+.sidebar-video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.sidebar-video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.sidebar-video-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-video-info h4 {
+    margin: 0;
+    color: var(--text-color, #e0e0e0);
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.next-btn {
+    background: rgba(100, 108, 255, 0.2);
+    color: #646cff;
+    border: 1px solid rgba(100, 108, 255, 0.3);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.next-btn:hover {
+    background: #646cff;
+    color: white;
+}
+
+/* Floating Window (Picture-in-Picture mode) */
+.sidebar-video-floating {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    width: 320px;
+    background: rgba(15, 15, 25, 0.95);
+    border: 1px solid rgba(100, 108, 255, 0.3);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(100, 108, 255, 0.1);
+    z-index: 9999;
+    backdrop-filter: blur(15px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: slideInRight 0.4s ease forwards;
+}
+
+.sidebar-video-floating.expanded {
+    width: 640px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(100, 108, 255, 0.2);
+    animation: expandCenter 0.4s ease forwards;
+}
+
+.floating-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.floating-title {
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 10px;
+}
+
+.sidebar-video-floating.expanded .floating-title {
+    font-size: 1.1rem;
+}
+
+.floating-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.floating-controls button {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.2s;
+}
+
+.floating-controls button:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.floating-footer {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    animation: fadeIn 0.3s ease 0.2s both;
+}
+
+.floating-footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #b0b0b0;
+    line-height: 1.5;
+}
+
+.floating-footer .next-btn {
+    align-self: flex-end;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+}
+
+/* Animations */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes expandCenter {
+    from {
+        width: 320px;
+        top: 100px;
+        right: 20px;
+        transform: translate(0, 0);
+    }
+    to {
+        width: 640px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar-video-floating.expanded {
+        width: 90vw;
+        padding: 15px;
+    }
+}

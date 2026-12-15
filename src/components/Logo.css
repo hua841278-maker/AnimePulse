@@ -1,0 +1,60 @@
+/* ================================
+   Logo SVG Animations
+   ================================ */
+
+/* --- Outer ring: continuous slow spin --- */
+.logo-ring {
+    transform-origin: 20px 20px; /* SVG centre */
+    animation: logoRingSpin 10s linear infinite;
+}
+
+@keyframes logoRingSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* --- Heartbeat pulse line: draw-in stroke, then loop --- */
+/* Path length ≈ 60 units */
+.logo-pulse-line {
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+    animation:
+        logoPulseDraw 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards,
+        logoPulseLoop 2.4s ease-in-out 1.2s infinite;
+}
+
+@keyframes logoPulseDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* After drawing, the line subtly breathes (opacity glow) */
+@keyframes logoPulseLoop {
+    0%, 100% { filter: drop-shadow(0 0 2px rgba(255, 107, 53, 0.4)); }
+    50%       { filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.8)); }
+}
+
+/* --- Star spark: scale + rotate in after line finishes --- */
+.logo-spark {
+    transform-origin: 16px 10px;
+    transform: scale(0) rotate(-45deg);
+    animation: logoSparkIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s forwards,
+               logoSparkPulse 3s ease-in-out 1.5s infinite;
+}
+
+@keyframes logoSparkIn {
+    to { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes logoSparkPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.5)); }
+    50%       { transform: scale(1.15) rotate(10deg); filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.9)); }
+}
+
+/* Hover: speed up spin + intensify glow */
+.logo-svg:hover .logo-ring {
+    animation-duration: 2.5s;
+}
+
+.logo-svg:hover .logo-spark {
+    animation: logoSparkPulse 0.8s ease-in-out infinite;
+}

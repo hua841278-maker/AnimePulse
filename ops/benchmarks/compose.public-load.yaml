@@ -1,0 +1,18 @@
+# Used only in a dedicated local project created by run_public_load.py.
+services:
+  api:
+    image: animepulse-public-load:local
+    environment:
+      ANIMEPULSE_BENCH_DISABLE_CACHE: ${ANIMEPULSE_BENCH_DISABLE_CACHE:-0}
+    command: ["python", "-B", "/bench/public_load_api.py"]
+    volumes:
+      - ./ops/benchmarks/public_load_api.py:/bench/public_load_api.py:ro
+  migrate:
+    image: animepulse-public-load:local
+  k6:
+    image: grafana/k6:0.57.0
+    user: "12345:12345"
+    environment:
+      K6_NO_USAGE_REPORT: "true"
+    volumes:
+      - ./ops/benchmarks/public_read_load.js:/bench/public_read_load.js:ro

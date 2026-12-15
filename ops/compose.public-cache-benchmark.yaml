@@ -1,0 +1,8 @@
+# Used only by benchmark_public_cache.py in its disposable Compose project.
+services:
+  api:
+    # Docker's embedded resolver handles Compose names. Do not forward unresolved
+    # names to the host's DNS servers when the redis-cache container stops.
+    dns: [127.0.0.1]
+  db:
+    command: [postgres, -c, 'shared_preload_libraries=pg_stat_statements']

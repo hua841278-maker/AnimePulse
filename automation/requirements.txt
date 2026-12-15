@@ -1,0 +1,22 @@
+feedparser
+beautifulsoup4
+psycopg2-binary
+python-dotenv
+requests
+fastapi
+uvicorn[standard]
+pytest
+pytest-asyncio
+httpx
+Pillow
+google-auth
+google-auth-httplib2
+duckduckgo_search
+ddgs==9.16.0; python_version >= "3.10"
+urllib3
+certifi
+slowapi
+fake-useragent
+redis>=5,<7
+rq==2.8.0
+alembic==1.14.1

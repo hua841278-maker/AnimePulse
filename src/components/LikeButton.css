@@ -1,0 +1,40 @@
+.like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.like-btn:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--color-primary);
+    color: var(--text-primary);
+}
+
+.like-btn.liked {
+    background: rgba(255, 107, 53, 0.1);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.like-icon {
+    font-size: 1.2rem;
+    transition: transform var(--transition-fast);
+}
+
+.like-btn:active .like-icon {
+    transform: scale(1.2);
+}
+
+.like-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

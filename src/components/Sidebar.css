@@ -1,0 +1,360 @@
+/* ================================
+   Sidebar — Light Theme
+   ================================ */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+/* ---- Section Cards ---- */
+.sidebar-section {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-sm);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.sidebar-section:hover {
+    border-color: rgba(232, 69, 69, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ---- Section Title ---- */
+.sidebar-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--text-primary);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--border-color);
+    font-family: var(--font-heading);
+}
+
+.title-icon {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+/* ---- Trending List ---- */
+.trending-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.trending-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+    transition: transform 0.2s ease;
+}
+
+.trending-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.trending-item:hover {
+    transform: translateX(4px);
+}
+
+.trending-rank {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.1);
+    font-family: var(--font-heading);
+    line-height: 1;
+    min-width: 24px;
+    text-align: center;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+    flex-shrink: 0;
+}
+
+.trending-item:hover .trending-rank {
+    color: var(--color-primary);
+    text-shadow: 0 0 14px var(--color-primary-glow);
+}
+
+.trending-thumb {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.trending-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+}
+
+.trending-item:hover .trending-thumb img {
+    transform: scale(1.1);
+}
+
+.trending-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.trending-link {
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    transition: color var(--transition-fast);
+    /* Truncate long titles */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.trending-item:hover .trending-link {
+    color: var(--color-primary);
+}
+
+.heat-score {
+    font-size: 0.72rem;
+    color: var(--color-primary);
+    opacity: 0.8;
+}
+
+.trending-empty {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding: var(--spacing-md) 0;
+    text-align: center;
+    border: none;
+}
+
+/* ---- Category Tags ---- */
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.category-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 5px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.category-tag:hover {
+    background: rgba(255, 107, 53, 0.12);
+    border-color: rgba(255, 107, 53, 0.5);
+    color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+}
+
+.category-count {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    transition: background 0.2s, color 0.2s;
+}
+
+.category-tag:hover .category-count {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+/* ---- Newsletter ---- */
+.sidebar-newsletter {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 107, 53, 0.06) 0%,
+        rgba(139, 92, 246, 0.06) 50%,
+        rgba(56, 189, 248, 0.06) 100%
+    );
+    border-color: rgba(56, 189, 248, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle animated gradient orb inside newsletter card */
+.sidebar-newsletter::before {
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.07);
+    top: -50px;
+    right: -50px;
+    filter: blur(40px);
+    animation: orbFloat 10s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.newsletter-text {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    margin-bottom: var(--spacing-md);
+    line-height: 1.55;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.newsletter-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: all var(--transition-fast);
+}
+
+.newsletter-input::placeholder {
+    color: var(--text-muted);
+}
+
+.newsletter-input:focus {
+    outline: none;
+    border-color: rgba(56, 189, 248, 0.6);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+.newsletter-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--color-accent), #0284c7);
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.newsletter-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(56, 189, 248, 0.45);
+}
+
+.newsletter-success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: #059669;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.newsletter-success .success-icon {
+    font-size: 1.2rem;
+}
+
+/* ================================
+   Related Articles (ANN Style)
+   ================================ */
+
+.related-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.related-card:hover {
+    opacity: 0.9;
+}
+
+.related-card-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+}
+
+.related-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.related-card:hover .related-card-thumb img {
+    transform: scale(1.05);
+}
+
+.related-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.related-card-category {
+    align-self: flex-start;
+    background: var(--color-accent);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+}
+
+.related-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1e40af; /* Deep blue similar to ANN */
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.related-card:hover .related-card-title {
+    text-decoration: underline;
+}
+
+.related-card-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}

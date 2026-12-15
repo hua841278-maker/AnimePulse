@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "fixture_version": "review-factorial-v1",
+  "study": {
+    "archive_date": "2026-11-17",
+    "archive_dataset": {
+      "filename": "animepulse-eval-review-factorial-dataset-20261117.json",
+      "sha256": "73539cd7fbdf1eaf9bb12ea13276bc05d3f94c6d0b9838d91ee62ef6803cb656"
+    },
+    "archive_result": {
+      "filename": "animepulse-eval-review-factorial-20261117.json",
+      "sha256": "46e57446b464233f8bb6b85a988a349a8094d57c29195dc960d45357685f6c2c"
+    },
+    "evidence_kind": "archived_public_source_summary",
+    "benchmark_kind": "synthetic_controlled_short_drafts",
+    "label_provenance": "archived_codex_blind_scoring_not_human_confirmed",
+    "human_confirmed_case_count": 0,
+    "models": {
+      "deepseek": "deepseek-ai/DeepSeek-V4-Pro",
+      "qwen": "Qwen/Qwen3.5-35B-A3B"
+    },
+    "methods": {
+      "current": {
+        "prompt_version": "google-indexing-judge-v6-real-references",
+        "system_sha256": "f33311a26ea6bd3d8e001933c6194b8c675374a197e8108196dac3c06d2c17c0"
+      },
+      "claim_first": {
+        "prompt_variant": "archived_claim_first_addendum",
+        "system_sha256": "a34c3c1c07965cb1d75f83be544ac00b1e2b36fe171851db81ad1c73f8aa3b03"
+      }
+    },
+    "repetitions": 2,
+    "seed": 20261117,
+    "archived_settings": {
+      "temperature": "0.7",
+      "top_p": "1.0",
+      "max_output_tokens": 8192,
+      "thinking_enabled": false,
+      "calibration_event_overlap": 0,
+      "online_search_tool_calls": 0
+    },
+    "setup_incidents_excluded": {
+      "local_tls_request_construction_errors": 64,
+      "retired_model_http_403": 10,
+      "reused_deepseek_results_already_counted": 4
+    }
+  },
+  "files": {
+    "cases.json": "f0277fae286b249303f93aaf287c36feda2011bda257b8f57c1e8bdd7d207e78",
+    "observations.json": "bed0cff6ba52aae65cbd3fe41bef7c6c1b08ba6786dfca95bac951987a99fa47",
+    "ratings.json": "e08ff8df6b88a736f6f4c380634a8c1fa45ff94bcbcfa71b020aa9f961145a86"
+  }
+}

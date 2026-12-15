@@ -1,0 +1,36 @@
+x-production: &production
+  user: "${ANIMEPULSE_UID:?Set the non-root UID with write access to the uploads directory}:${ANIMEPULSE_GID:?Set the matching host GID}"
+  env_file:
+    - ${ANIMEPULSE_RUNTIME_ENV_FILE:?Set the path to the production runtime env file}
+  environment: &production-env
+    DATABASE_URL: ${ANIMEPULSE_DATABASE_URL:?Set the existing PostgreSQL connection URL}
+    SITE_URL: ${ANIMEPULSE_SITE_URL:?Set the public site URL}
+    JWT_SECRET: ${JWT_SECRET:?Set the existing JWT secret}
+    GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?Set the site's Google client ID}
+    ADMIN_EMAILS: ${ADMIN_EMAILS:?Set the administrator email allowlist}
+    SERVE_CONTAINER_UPLOADS: '0'
+    ENABLE_STARTUP_DB_INIT: '0'
+  volumes:
+    - ${ANIMEPULSE_UPLOADS:?Set the absolute path to the existing uploads directory}:/app/public/uploads
+
+services:
+  api:
+    <<: *production
+    environment:
+      <<: *production-env
+      ENABLE_PUBLISH_SCHEDULER: ${ENABLE_PUBLISH_SCHEDULER:-1}
+  worker:
+    <<: *production
+  dispatcher:
+    <<: *production
+  generation-worker:
+    <<: *production
+    environment:
+      <<: *production-env
+      ENABLE_PUBLISH_SCHEDULER: ${ENABLE_PUBLISH_SCHEDULER:-1}
+  migrate:
+    <<: *production
+    command: ["python", "ops/container_database.py"]
+    depends_on: !reset {}
+  db:
+    profiles: [local-db]

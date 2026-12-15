@@ -1,0 +1,130 @@
+{
+  "environment": {
+    "host": "Windows-10-10.0.19045-SP0",
+    "docker": "Docker Desktop; 16 vCPU; 16672215040 bytes RAM"
+  },
+  "backend_image": "sha256:7254249ab745b36651d3e0868c774aba0dc4a669586e506887f76eb478d1a269",
+  "k6_image": "grafana/k6:0.57.0",
+  "fixture_articles": 1000,
+  "virtual_users": 4,
+  "duration_seconds": 15,
+  "modes": {
+    "cache_on": {
+      "p50_ms": 13.762700500000001,
+      "p95_ms": 136.62471374999998,
+      "rps": 110.45089299013556,
+      "success_rps": 110.45089299013554,
+      "requests": 1672,
+      "failed_checks": 0,
+      "paths": {
+        "list": {
+          "p50_ms": 8.0125,
+          "p95_ms": 23.96919015,
+          "requests": 418,
+          "failed_checks": 0
+        },
+        "detail": {
+          "p50_ms": 9.239700500000001,
+          "p95_ms": 28.01343169999999,
+          "requests": 418,
+          "failed_checks": 0
+        },
+        "search": {
+          "p50_ms": 109.082603,
+          "p95_ms": 157.46985774999993,
+          "requests": 418,
+          "failed_checks": 0
+        },
+        "sitemap": {
+          "p50_ms": 13.27545,
+          "p95_ms": 32.37612685,
+          "requests": 418,
+          "failed_checks": 0
+        }
+      },
+      "redis": {
+        "hits": 1254,
+        "misses": 0,
+        "hit_rate": 1.0
+      }
+    },
+    "redis_down": {
+      "p50_ms": 252.0167605,
+      "p95_ms": 5000.86074745,
+      "rps": 2.79364518497204,
+      "success_rps": 2.09523388872903,
+      "requests": 48,
+      "failed_checks": 12,
+      "paths": {
+        "list": {
+          "p50_ms": 557.3293954999999,
+          "p95_ms": 791.62410255,
+          "requests": 12,
+          "failed_checks": 0
+        },
+        "detail": {
+          "p50_ms": 27.222800499999998,
+          "p95_ms": 82.11772179999997,
+          "requests": 12,
+          "failed_checks": 0
+        },
+        "search": {
+          "p50_ms": 124.521255,
+          "p95_ms": 139.34796219999998,
+          "requests": 12,
+          "failed_checks": 0
+        },
+        "sitemap": {
+          "p50_ms": 5000.7774085,
+          "p95_ms": 5001.18663285,
+          "requests": 12,
+          "failed_checks": 12
+        }
+      },
+      "redis": {
+        "hits": null,
+        "misses": null,
+        "hit_rate": null
+      }
+    },
+    "cache_off": {
+      "p50_ms": 255.03035699999998,
+      "p95_ms": 5000.982185,
+      "rps": 2.709739097015737,
+      "success_rps": 2.032304322761803,
+      "requests": 48,
+      "failed_checks": 12,
+      "paths": {
+        "list": {
+          "p50_ms": 798.516214,
+          "p95_ms": 1066.26206245,
+          "requests": 12,
+          "failed_checks": 0
+        },
+        "detail": {
+          "p50_ms": 34.0938015,
+          "p95_ms": 118.32891889999995,
+          "requests": 12,
+          "failed_checks": 0
+        },
+        "search": {
+          "p50_ms": 128.024352,
+          "p95_ms": 145.985454,
+          "requests": 12,
+          "failed_checks": 0
+        },
+        "sitemap": {
+          "p50_ms": 5000.6316045,
+          "p95_ms": 5001.15488805,
+          "requests": 12,
+          "failed_checks": 12
+        }
+      },
+      "redis": {
+        "hits": 0,
+        "misses": 0,
+        "hit_rate": null
+      }
+    }
+  }
+}

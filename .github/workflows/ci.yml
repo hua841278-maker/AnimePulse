@@ -1,0 +1,56 @@
+name: AnimePulse CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Full backend regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: automation
+      PYTHON_DOTENV_DISABLED: '1'
+      ENABLE_PUBLISH_SCHEDULER: '0'
+      ANIMEPULSE_RUN_QUEUE_INTEGRATION: '0'
+      ANIMEPULSE_RUN_GENERATION_INTEGRATION: '0'
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: automation/requirements*.txt
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: pip install -r automation/requirements-test.txt
+      # Several backend regression cases exercise the real SSR routes. Build
+      # their local HTML/assets before collecting the FastAPI test app.
+      - run: npm ci
+      - run: npm run build
+      - run: python -B -m pytest -q
+
+  frontend:
+    name: Full frontend regression and ESLint
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:run
+      - run: npm run lint
